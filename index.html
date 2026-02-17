@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cache Eviction Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="card hero">
+        <p class="eyebrow">SYSTEMS PLAYGROUND</p>
+        <h1>Cache Eviction Policy Lab</h1>
+        <p>
+          Explore cache behavior under <strong>LRU</strong>, <strong>LFU</strong>, <strong>FIFO</strong>, and
+          <strong>Random</strong>. Inspect hit/miss rates, eviction decisions, and full per-step state transitions.
+        </p>
+      </header>
+
+      <section class="layout">
+        <aside class="card controls">
+          <h2>Inputs</h2>
+
+          <label>
+            Policy
+            <select id="policy-select">
+              <option value="lru">LRU</option>
+              <option value="lfu">LFU</option>
+              <option value="fifo">FIFO</option>
+              <option value="random">Random</option>
+            </select>
+          </label>
+
+          <label>
+            Capacity
+            <input id="capacity-input" type="number" min="1" value="3" />
+          </label>
+
+          <label>
+            Request Sequence
+            <textarea id="sequence-input" rows="7" spellcheck="false"></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="run-btn" class="primary">Run</button>
+            <button id="sample-btn">Load Sample</button>
+            <button id="compare-btn">Compare All Policies</button>
+          </div>
+
+          <div id="status" class="status"></div>
+        </aside>
+
+        <main class="stack">
+          <section class="card">
+            <h2>Summary</h2>
+            <div id="summary" class="summary"></div>
+          </section>
+
+          <section class="card">
+            <h2>Cache State by Step</h2>
+            <div id="cache-lanes" class="cache-lanes"></div>
+          </section>
+
+          <section class="card">
+            <h2>Step Trace</h2>
+            <div class="table-wrap">
+              <table id="trace-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Request</th>
+                    <th>Result</th>
+                    <th>Evicted</th>
+                    <th>Cache Content</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Policy Comparison</h2>
+            <div class="table-wrap">
+              <table id="compare-table">
+                <thead>
+                  <tr>
+                    <th>Policy</th>
+                    <th>Hits</th>
+                    <th>Misses</th>
+                    <th>Hit Rate</th>
+                    <th>Final Cache</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
